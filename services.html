@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | Web, App, UI/UX, Backend & Marketing | MahiSpark</title>
+  <meta name="description" content="8 end-to-end digital services by MahiSpark: Web Development, UI/UX Design, App Development, Backend Systems, Digital Marketing, DevOps & Cloud, Instagram & Facebook Marketing." />
+  <meta name="keywords" content="web development Amreli, mobile app development Gujarat, UI UX design India, DevOps cloud services, Instagram Facebook marketing Gujarat" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="MahiSpark" />
+  <meta name="theme-color" content="#050505" />
+  <link rel="canonical" href="https://mahispark.com/services.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MahiSpark" />
+  <meta property="og:title" content="Services | Web, App, UI/UX, Backend & Marketing | MahiSpark" />
+  <meta property="og:description" content="8 end-to-end digital services by MahiSpark: Web Development, UI/UX Design, App Development, Backend Systems, Digital Marketing, DevOps & Cloud, Instagram & Facebook Marketing." />
+  <meta property="og:url" content="https://mahispark.com/services.html" />
+  <meta property="og:image" content="https://mahispark.com/assets/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Services | Web, App, UI/UX, Backend & Marketing | MahiSpark" />
+  <meta name="twitter:description" content="8 end-to-end digital services by MahiSpark: Web Development, UI/UX Design, App Development, Backend Systems, Digital Marketing, DevOps & Cloud, Instagram & Facebook Marketing." />
+  <meta name="twitter:image" content="https://mahispark.com/assets/logo.png" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Service", "serviceType": "Web Development, Mobile App Development, UI/UX Design, Digital Marketing", "provider": {"@type": "Organization", "name": "MahiSpark", "url": "https://mahispark.com/"}, "areaServed": ["Gujarat", "India", "Global"]}
+  </script>
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-noise"></div>
+  <div class="bg-grid"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow"><span class="dot"></span>8 Services · Premium Delivery · Trusted Quality</span>
+        <h1>Our <span class="grad-text">Expertise</span></h1>
+        <p>We combine high-end design with world-class engineering to build products that redefine industry standards and dominate markets.</p>
+      </div>
+    </section>
+
+    <section style="padding-top:0;">
+      <div class="container">
+        <div class="services-grid" id="all-services"></div>
+      </div>
+    </section>
+
+    <section class="stats-band">
+      <div class="container">
+        <div class="stats-grid" id="svc-stats"></div>
+      </div>
+    </section>
+
+    <section class="marquee-section">
+      <div class="marquee-track-wrap"><div class="marquee-track" id="marquee-clients"></div></div>
+      <div class="marquee-track-wrap"><div class="marquee-track reverse" id="marquee-tech"></div></div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-band">
+          <h2>Ready to Build the <span class="grad-text">Impossible?</span></h2>
+          <p>Let's craft a custom roadmap tailored to your growth targets.</p>
+          <a href="contact.html" class="btn btn-primary">Start Strategy Session →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/fx3d.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const D = window.MAHISPARK_DATA;
+      const { renderServices, buildMarquee, renderStatsGrid } = window.MS;
+      renderServices("all-services");
+      buildMarquee("marquee-clients", D.clients, false);
+      buildMarquee("marquee-tech", D.techStack, true);
+      await renderStatsGrid("svc-stats");
+    });
+  </script>
+</body>
+</html>

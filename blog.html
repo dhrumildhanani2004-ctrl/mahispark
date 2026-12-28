@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Blog & Digital Insights | MahiSpark Gujarat</title>
+  <meta name="description" content="Engineering notes, UI/UX trends, AI automation, and local SEO guides from the MahiSpark studio in Gujarat, India." />
+  <meta name="keywords" content="MahiSpark blog, Next.js guide, local SEO Amreli Gujarat, dark luxury UI UX, AI chatbots retail Gujarat" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="MahiSpark" />
+  <meta name="theme-color" content="#050505" />
+  <link rel="canonical" href="https://mahispark.com/blog.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MahiSpark" />
+  <meta property="og:title" content="Tech Blog & Digital Insights | MahiSpark Gujarat" />
+  <meta property="og:description" content="Engineering notes, UI/UX trends, AI automation, and local SEO guides from the MahiSpark studio in Gujarat, India." />
+  <meta property="og:url" content="https://mahispark.com/blog.html" />
+  <meta property="og:image" content="https://mahispark.com/assets/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tech Blog & Digital Insights | MahiSpark Gujarat" />
+  <meta name="twitter:description" content="Engineering notes, UI/UX trends, AI automation, and local SEO guides from the MahiSpark studio in Gujarat, India." />
+  <meta name="twitter:image" content="https://mahispark.com/assets/logo.png" />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-noise"></div>
+  <div class="bg-grid"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero" style="padding-bottom:40px;">
+      <div class="container">
+        <span class="eyebrow"><span class="dot"></span>Tech Blog &amp; Insights</span>
+        <h1>Ideas &amp; <span class="grad-text">Engineering</span></h1>
+        <p>Deep dives into web engineering, AI, luxury UI/UX, and scaling businesses across Gujarat and India.</p>
+        <div class="filter-bar" id="blog-filters"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0;">
+      <div class="container">
+        <div class="projects-grid" id="blog-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/fx3d.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const D = window.MAHISPARK_DATA;
+      const { esc } = window.MS;
+      const cats = ["All", ...new Set(D.blogs.map(b => b.cat))];
+      const fb = document.getElementById("blog-filters");
+      const grid = document.getElementById("blog-grid");
+      let active = "All";
+
+      function draw() {
+        const list = active === "All" ? D.blogs : D.blogs.filter(b => b.cat === active);
+        grid.innerHTML = list.map(b => `
+          <article class="card">
+            <span class="tag accent" style="margin-bottom:14px;">${esc(b.cat)}</span>
+            <h3 class="font-display" style="font-size:1.25rem;margin-bottom:10px;">${esc(b.title)}</h3>
+            <p style="color:var(--text-muted);font-size:0.86rem;margin-bottom:14px;">Practical engineering &amp; growth notes from the MahiSpark studio in Gujarat.</p>
+            <a href="contact.html" style="color:#53eafd;font-size:0.84rem;font-weight:600;">Discuss this topic →</a>
+          </article>
+        `).join("");
+      }
+
+      fb.innerHTML = cats.map((c, i) => `<button class="filter-btn ${i === 0 ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+      fb.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => {
+          fb.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          active = btn.dataset.cat;
+          draw();
+        };
+      });
+      draw();
+    });
+  </script>
+</body>
+</html>

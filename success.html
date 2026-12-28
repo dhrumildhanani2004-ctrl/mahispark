@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Success Stories & Case Studies | MahiSpark</title>
+  <meta name="description" content="Real results from Indian enterprises: 150+ projects, ₹2Cr+ revenue generated, 50+ active clients, and 98% retention rate with MahiSpark." />
+  <meta name="keywords" content="MahiSpark case studies, client success stories Gujarat, AgroSmart case study, Diamond Source, EduSpark Global" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="MahiSpark" />
+  <meta name="theme-color" content="#050505" />
+  <link rel="canonical" href="https://mahispark.com/success.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MahiSpark" />
+  <meta property="og:title" content="Client Success Stories & Case Studies | MahiSpark" />
+  <meta property="og:description" content="Real results from Indian enterprises: 150+ projects, ₹2Cr+ revenue generated, 50+ active clients, and 98% retention rate with MahiSpark." />
+  <meta property="og:url" content="https://mahispark.com/success.html" />
+  <meta property="og:image" content="https://mahispark.com/assets/diamond-ledger.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Client Success Stories & Case Studies | MahiSpark" />
+  <meta name="twitter:description" content="Real results from Indian enterprises: 150+ projects, ₹2Cr+ revenue generated, 50+ active clients, and 98% retention rate with MahiSpark." />
+  <meta name="twitter:image" content="https://mahispark.com/assets/diamond-ledger.jpg" />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-noise"></div>
+  <div class="bg-grid"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow"><span class="dot"></span>Case Studies · Phase 4 · Proven Results</span>
+        <h1>Client <span class="grad-text">Success Stories</span></h1>
+        <p>Real projects. Real results. No fluff. We engineer high-performance platforms that drive multi-crore revenue for Indian enterprises.</p>
+      </div>
+    </section>
+
+    <section class="stats-band">
+      <div class="container">
+        <div class="stats-grid cols-4">
+          <div><div class="stat-num" data-count="150" data-suffix="+">0+</div><div class="stat-label">Projects</div></div>
+          <div><div class="stat-num" data-count="2" data-suffix="Cr+">0Cr+</div><div class="stat-label">Revenue Generated</div></div>
+          <div><div class="stat-num" data-count="50" data-suffix="+">0+</div><div class="stat-label">Active Clients</div></div>
+          <div><div class="stat-num" data-count="98" data-suffix="%">0%</div><div class="stat-label">Retention Rate</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container" id="case-studies-wrap"></div>
+    </section>
+
+    <section class="stats-band">
+      <div class="container">
+        <div class="stats-grid">
+          <div><div class="stat-num" data-count="150" data-suffix="+">0+</div><div class="stat-label">Projects</div></div>
+          <div><div class="stat-num" data-count="2" data-suffix="Cr+">0Cr+</div><div class="stat-label">Revenue</div></div>
+          <div><div class="stat-num" data-count="50" data-suffix="+">0+</div><div class="stat-label">Active Clients</div></div>
+          <div><div class="stat-num" data-count="98" data-suffix="%">0%</div><div class="stat-label">Retention</div></div>
+          <div><div class="stat-num" data-count="4.9" data-suffix="/5">0/5</div><div class="stat-label">Satisfaction</div></div>
+          <div><div class="stat-num" data-count="3" data-suffix="yr+">0yr+</div><div class="stat-label">In Business</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-section">
+      <div class="container" style="text-align:center;margin-bottom:20px;">
+        <span class="eyebrow" style="margin:0;"><span class="dot"></span>Brands We've Worked With</span>
+      </div>
+      <div class="marquee-track-wrap"><div class="marquee-track" id="marquee-brands"></div></div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-band">
+          <h2>Your Success Story <span class="grad-text">Starts Here</span></h2>
+          <p>Join 50+ industry leaders who scaled their digital presence with MahiSpark. Let's build your legacy together.</p>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <a href="contact.html" class="btn btn-primary">Start Your Project →</a>
+            <a href="portfolio.html" class="btn btn-ghost">View All Projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/fx3d.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const D = window.MAHISPARK_DATA;
+      const { esc, buildMarquee } = window.MS;
+      document.getElementById("case-studies-wrap").innerHTML = D.caseStudies.map(cs => `
+        <div class="spotlight" style="margin-bottom:32px;">
+          <img src="${esc(cs.image)}" alt="${esc(cs.title)}" loading="lazy" />
+          <div>
+            <div class="tag-list" style="margin-bottom:8px;">
+              <span class="tag accent">${esc(cs.client)}</span>
+              ${cs.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}
+            </div>
+            <h2 style="font-size:clamp(1.6rem,2.6vw,2.2rem);">${esc(cs.title)}</h2>
+            <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:10px;"><b style="color:#fff;">The Challenge:</b> ${esc(cs.challenge)}</p>
+            <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:16px;"><b style="color:#fff;">The Solution:</b> ${esc(cs.solution)}</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px;">
+              ${cs.metrics.map(m => `
+                <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center;">
+                  <div class="font-display" style="font-size:1.4rem;font-weight:700;color:#53eafd;">${esc(m.value)}</div>
+                  <div style="font-size:0.72rem;color:var(--text-dim);">${esc(m.label)}</div>
+                </div>
+              `).join("")}
+            </div>
+            <blockquote style="font-size:0.86rem;color:#ddd6fe;border-left:2px solid var(--purple);padding-left:12px;">
+              "${esc(cs.quote)}" <span style="color:var(--text-dim);">— ${esc(cs.author)}</span>
+            </blockquote>
+          </div>
+        </div>
+      `).join("");
+      buildMarquee("marquee-brands", ["AgroSmart", "Diamond Source", "EduSpark", "Global Health", "TechFlow", "Zenith Apps", "Indian Oil", "Reliance"], false);
+    });
+  </script>
+</body>
+</html>

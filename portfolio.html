@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Web & App Projects by MahiSpark Gujarat</title>
+  <meta name="description" content="Explore MahiSpark's portfolio of web platforms, mobile apps, and luxury UI/UX case studies including AgroSmart Platform, Diamond Ledger Pro, and EduSpark LMS." />
+  <meta name="keywords" content="MahiSpark portfolio, AgroSmart Platform, Diamond Ledger Pro, EduSpark LMS, web developer portfolio Gujarat" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="MahiSpark" />
+  <meta name="theme-color" content="#050505" />
+  <link rel="canonical" href="https://mahispark.com/portfolio.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MahiSpark" />
+  <meta property="og:title" content="Portfolio | Web & App Projects by MahiSpark Gujarat" />
+  <meta property="og:description" content="Explore MahiSpark's portfolio of web platforms, mobile apps, and luxury UI/UX case studies including AgroSmart Platform, Diamond Ledger Pro, and EduSpark LMS." />
+  <meta property="og:url" content="https://mahispark.com/portfolio.html" />
+  <meta property="og:image" content="https://mahispark.com/assets/diamond-ledger.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Portfolio | Web & App Projects by MahiSpark Gujarat" />
+  <meta name="twitter:description" content="Explore MahiSpark's portfolio of web platforms, mobile apps, and luxury UI/UX case studies including AgroSmart Platform, Diamond Ledger Pro, and EduSpark LMS." />
+  <meta name="twitter:image" content="https://mahispark.com/assets/diamond-ledger.jpg" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "CollectionPage", "name": "MahiSpark Portfolio", "url": "https://mahispark.com/portfolio.html"}
+  </script>
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-noise"></div>
+  <div class="bg-grid"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow"><span class="dot"></span>Portfolio V4.1</span>
+        <h1>Our <span class="grad-text">Work</span></h1>
+        <p>Curating high-impact digital products, immersive brand experiences, and cutting-edge engineering.</p>
+        <div class="filter-bar" id="filter-bar">
+          <button class="filter-btn active" data-cat="All">All</button>
+          <button class="filter-btn" data-cat="Web Dev">Web Dev</button>
+          <button class="filter-btn" data-cat="Mobile">Mobile</button>
+          <button class="filter-btn" data-cat="UI/UX">UI/UX</button>
+          <button class="filter-btn" data-cat="Marketing">Marketing</button>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0;">
+      <div class="container">
+        <div id="spotlight-wrap"></div>
+
+        <div class="section-head" style="text-align:left;margin:0 0 32px;">
+          <span class="eyebrow"><span class="dot"></span>Premium Case Studies</span>
+          <h2>The A-List</h2>
+        </div>
+
+        <div class="projects-grid" id="portfolio-grid"></div>
+      </div>
+    </section>
+
+    <section class="stats-band">
+      <div class="container">
+        <div class="stats-grid cols-4" id="portfolio-stats"></div>
+      </div>
+    </section>
+
+    <section class="marquee-section">
+      <div class="marquee-track-wrap"><div class="marquee-track" id="marquee-clients"></div></div>
+      <div class="marquee-track-wrap"><div class="marquee-track reverse" id="marquee-tech"></div></div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-band">
+          <h2>Got a vision? <span class="grad-text">Let's build it.</span></h2>
+          <p>Start a discovery session and turn your idea into a category-leading digital product.</p>
+          <a href="contact.html" class="btn btn-primary">Start Discovery →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/fx3d.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const D = window.MAHISPARK_DATA;
+      const { esc, buildMarquee, renderProjectCard, bindProjectCards, openProjectModal, animateCounters } = window.MS;
+
+      document.getElementById("portfolio-stats").innerHTML = D.portfolioStats.map(s => `
+        <div>
+          <div class="stat-num" data-count="${s.value}" data-suffix="${s.suffix}">0${s.suffix}</div>
+          <div class="stat-label">${esc(s.label)}</div>
+        </div>
+      `).join("");
+      animateCounters();
+      buildMarquee("marquee-clients", D.clients, false);
+      buildMarquee("marquee-tech", D.techStack, true);
+
+      const allProjects = await window.PortfolioStore.loadProjects();
+      const grid = document.getElementById("portfolio-grid");
+      const spotlightWrap = document.getElementById("spotlight-wrap");
+      let activeCat = "All";
+
+      function render() {
+        const filtered = activeCat === "All"
+          ? allProjects
+          : allProjects.filter(p => (p.category || "").toLowerCase() === activeCat.toLowerCase());
+
+        if (filtered.length > 0) {
+          const top = filtered.find(p => p.featured) || filtered[0];
+          const fb = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1400&auto=format&fit=crop";
+          spotlightWrap.innerHTML = `
+            <div class="spotlight">
+              <img src="${esc(top.image || fb)}" alt="${esc(top.title)}" onerror="this.src='${fb}'" />
+              <div>
+                <div class="tag-list">${(top.tags || []).slice(0, 3).map(t => `<span class="tag accent">${esc(t)}</span>`).join("")}</div>
+                <h2>${esc(top.title)}</h2>
+                <p style="color:var(--text-muted);margin-bottom:20px;">${esc(top.fullDesc || top.description || "")}</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button class="btn btn-primary btn-sm" id="spot-open">Go Deep →</button>
+                </div>
+              </div>
+            </div>
+          `;
+          document.getElementById("spot-open").onclick = () => openProjectModal(top);
+        } else {
+          spotlightWrap.innerHTML = "";
+        }
+
+        grid.innerHTML = filtered.length
+          ? filtered.map(renderProjectCard).join("")
+          : `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">No projects found in "${esc(activeCat)}".</div>`;
+        bindProjectCards(grid, allProjects);
+      }
+
+      document.querySelectorAll("#filter-bar .filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#filter-bar .filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCat = btn.dataset.cat;
+          render();
+        });
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>

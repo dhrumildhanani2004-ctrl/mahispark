@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login | MahiSpark</title>
+  <meta name="description" content="Private admin login and portfolio manager for MahiSpark." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="author" content="MahiSpark" />
+  <meta name="theme-color" content="#050505" />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-noise"></div>
+  <div class="bg-grid"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Login Gate (Shown until authenticated) -->
+    <section id="login-gate" style="min-height:82vh;display:flex;align-items:center;justify-content:center;padding-top:120px;">
+      <div class="container" style="max-width:460px;">
+        <div class="card" style="overflow:visible;padding:36px 32px;">
+          <div style="text-align:center;margin-bottom:26px;">
+            <span class="eyebrow"><span class="dot"></span>Protected Area</span>
+            <h1 class="font-display" style="font-size:2.2rem;line-height:1.1;margin-bottom:8px;">Admin <span class="grad-text">Login</span></h1>
+            <p style="color:var(--text-muted);font-size:0.9rem;">Sirf authorized admin hi portfolio add, edit ya delete kar sakta hai.</p>
+          </div>
+          <form id="login-form">
+            <div class="field" style="margin-bottom:16px;">
+              <label for="login-user">Username</label>
+              <input id="login-user" type="text" autocomplete="username" required placeholder="admin" />
+            </div>
+            <div class="field" style="margin-bottom:20px;">
+              <label for="login-pass">Password</label>
+              <input id="login-pass" type="password" autocomplete="current-password" required placeholder="Enter admin password" />
+            </div>
+            <p id="login-error" style="display:none;color:#ff8e88;font-size:0.84rem;margin-bottom:14px;text-align:center;"></p>
+            <button type="submit" class="btn btn-primary" id="login-btn" style="width:100%;">Sign In to Dashboard →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Protected Admin Workspace (Hidden until server confirms session) -->
+    <div id="admin-workspace" style="display:none;">
+      <section class="page-hero" style="padding-bottom:32px;">
+        <div class="container">
+          <span class="eyebrow"><span class="dot dot-green"></span>Authenticated · <span id="auth-user">admin</span></span>
+          <h1>Portfolio <span class="grad-text">Manager</span></h1>
+          <p>Yahan se apne saare projects add, edit, delete, reorder, image upload aur feature toggle karo — changes turant Home &amp; Portfolio page par live ho jayenge.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;">
+            <span class="admin-status" id="storage-status">● Live Disk Sync (data/portfolio.json)</span>
+            <a href="portfolio.html" class="btn btn-white btn-sm">View Live Portfolio ↗</a>
+            <button type="button" class="btn btn-ghost btn-sm" id="toggle-pw-btn">🔑 Change Password</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="export-btn">↓ Export JSON</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="import-btn">↑ Import JSON</button>
+            <input type="file" id="import-input" accept=".json" hidden />
+            <button type="button" class="btn btn-danger btn-sm" id="reset-btn">↺ Reset Defaults</button>
+            <button type="button" class="btn btn-danger btn-sm" id="logout-btn">Logout</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Change Password Panel -->
+      <section id="pw-panel" style="display:none;padding:0 0 28px;">
+        <div class="container" style="max-width:680px;">
+          <div class="card" style="overflow:visible;">
+            <h3 class="font-display" style="font-size:1.3rem;margin-bottom:14px;">Update Admin Credentials</h3>
+            <form id="pw-form">
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="pw-current">Current Password *</label>
+                  <input id="pw-current" type="password" required placeholder="Current password" />
+                </div>
+                <div class="field">
+                  <label for="pw-new-user">New Username</label>
+                  <input id="pw-new-user" type="text" placeholder="admin" />
+                </div>
+                <div class="field">
+                  <label for="pw-new">New Password (min 6 chars) *</label>
+                  <input id="pw-new" type="password" minlength="6" required placeholder="New strong password" />
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:16px;">
+                <button type="submit" class="btn btn-primary btn-sm">Save New Password</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="pw-cancel-btn">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:16px;padding-bottom:32px;">
+        <div class="container">
+          <div class="card" id="stats-card" style="overflow:visible;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
+              <div>
+                <h2 class="font-display" style="font-size:1.5rem;">Website Stats</h2>
+                <p style="color:var(--text-dim);font-size:0.84rem;">Home, Services, aur About Us par dikhne wale numbers yahan se update karo (e.g. <code>150+ Projects</code>).</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost btn-sm" id="reset-stats-btn">↺ Reset Stats</button>
+                <button type="button" class="btn btn-primary btn-sm" id="save-stats-btn">Save Stats</button>
+              </div>
+            </div>
+            <div id="stats-editor-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0;">
+        <div class="container">
+          <div class="admin-layout">
+            <!-- Editor Form -->
+            <div class="card" id="editor-card" style="overflow:visible;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;">
+                <h2 class="font-display" style="font-size:1.5rem;" id="form-heading">Add New Project</h2>
+                <button type="button" class="btn btn-ghost btn-sm" id="cancel-edit-btn" style="display:none;">Cancel</button>
+              </div>
+              <form id="project-form">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="p-title">Project Title *</label>
+                    <input id="p-title" required placeholder="e.g., AgroSmart Platform" />
+                  </div>
+                  <div class="field">
+                    <label for="p-client">Client Name</label>
+                    <input id="p-client" placeholder="e.g., Amreli Agri Exports" />
+                  </div>
+                  <div class="field">
+                    <label for="p-category">Category</label>
+                    <select id="p-category">
+                      <option value="Web Dev">Web Dev</option>
+                      <option value="Mobile">Mobile</option>
+                      <option value="UI/UX">UI/UX</option>
+                      <option value="Marketing">Marketing</option>
+                    </select>
+                  </div>
+                  <div class="field" style="justify-content:center;">
+                    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:20px;color:#fff;">
+                      <input type="checkbox" id="p-featured" checked style="width:18px;height:18px;accent-color:#7c3aed;" />
+                      Show in Home Featured (★)
+                    </label>
+                  </div>
+                  <div class="field full">
+                    <label for="p-desc">Short Description (card preview)</label>
+                    <textarea id="p-desc" style="min-height:70px;" placeholder="One-line summary shown on cards…"></textarea>
+                  </div>
+                  <div class="field full">
+                    <label for="p-full">Full Case Study Description</label>
+                    <textarea id="p-full" placeholder="Detailed overview shown inside modal…"></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="p-challenge">The Challenge</label>
+                    <textarea id="p-challenge" style="min-height:85px;" placeholder="Problem faced by client…"></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="p-solution">The Solution</label>
+                    <textarea id="p-solution" style="min-height:85px;" placeholder="How you solved it…"></textarea>
+                  </div>
+                  <div class="field full">
+                    <label for="p-results">Key Results (one per line)</label>
+                    <textarea id="p-results" style="min-height:85px;" placeholder="35% reduction in cost&#10;100% GST accuracy"></textarea>
+                  </div>
+                  <div class="field full">
+                    <label for="p-tags">Tech Tags (comma separated)</label>
+                    <input id="p-tags" placeholder="Next.js, PostgreSQL, Flutter, AWS" />
+                  </div>
+                  <div class="field full">
+                    <label for="p-image">Cover Image URL or Upload</label>
+                    <input id="p-image" placeholder="https://... or upload below" />
+                    <div class="dropzone" id="dropzone" style="margin-top:8px;">
+                      📷 Click or drag &amp; drop an image here (PNG / JPG / WebP)
+                    </div>
+                    <input type="file" id="file-input" accept="image/*" hidden />
+                    <img id="p-preview" class="img-preview" alt="Preview" style="display:none;" />
+                  </div>
+                  <div class="field">
+                    <label for="p-website">Live Website Link (optional)</label>
+                    <input id="p-website" placeholder="https://example.com" />
+                  </div>
+                  <div class="field">
+                    <label for="p-instagram">Instagram Link (optional)</label>
+                    <input id="p-instagram" placeholder="https://instagram.com/..." />
+                  </div>
+                </div>
+                <div style="margin-top:22px;display:flex;gap:12px;">
+                  <button type="submit" class="btn btn-primary" id="save-btn" style="flex:1;">Add Project &amp; Save</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Current Projects List -->
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+                <h2 class="font-display" style="font-size:1.5rem;">Your Projects</h2>
+                <span class="tag accent" id="project-count">0 projects</span>
+              </div>
+              <p style="font-size:0.84rem;color:var(--text-dim);margin-bottom:16px;">
+                Use <b>↑ / ↓</b> to reorder, <b>★</b> to toggle Home Featured, <b>✎</b> to edit, or <b>🗑</b> to delete.
+              </p>
+              <div id="admin-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
