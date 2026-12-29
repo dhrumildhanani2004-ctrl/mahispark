@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="msGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="52%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <linearGradient id="msRing" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.7" />
+    </linearGradient>
+    <radialGradient id="msGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#050508" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Dark glass rounded badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#0B0B12" stroke="url(#msRing)" stroke-width="2" />
+  <circle cx="32" cy="32" r="24" fill="url(#msGlow)" />
+
+  <!-- 4-point compass spark inspired by MahiSpark emblem -->
+  <path
+    d="M32 9 L36.8 25.2 L53 32 L36.8 38.8 L32 55 L27.2 38.8 L11 32 L27.2 25.2 Z"
+    fill="url(#msGrad)"
+  />
+
+  <!-- Inner luminous star highlight -->
+  <path
+    d="M32 18 L34.8 29.2 L46 32 L34.8 34.8 L32 46 L29.2 34.8 L18 32 L29.2 29.2 Z"
+    fill="#FFFFFF"
+    fill-opacity="0.92"
+  />
+  <circle cx="32" cy="32" r="3.2" fill="#7C3AED" />
+</svg>
