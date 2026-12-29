@@ -1,0 +1,32 @@
+[
+  {
+    "value": 150.0,
+    "suffix": "+",
+    "label": "Projects"
+  },
+  {
+    "value": 50.0,
+    "suffix": "+",
+    "label": "Clients"
+  },
+  {
+    "value": 98.0,
+    "suffix": "%",
+    "label": "Success"
+  },
+  {
+    "value": 3.0,
+    "suffix": "yrs+",
+    "label": "Age"
+  },
+  {
+    "value": 10.0,
+    "suffix": "+",
+    "label": "Industries"
+  },
+  {
+    "value": 12.0,
+    "suffix": "+",
+    "label": "Engineers"
+  }
+]
