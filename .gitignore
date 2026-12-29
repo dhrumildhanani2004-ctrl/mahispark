@@ -1,0 +1,11 @@
+# Never commit credentials/auth hashes or local runtime files
+data/admin_auth.json
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.zip
+.env
+.env.*
+.DS_Store
+Thumbs.db
